@@ -1,0 +1,73 @@
+# Configuración del servidor
+
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+# Configuración de la aplicación
+
+spring:
+  application:
+    name: products-api 
+
+# Base de datos H2 (desarrollo)
+
+datasource: 
+  url: jdbc:h2:mem:productosdb
+
+  driver-class-name: org.h2.Driver
+
+  username: sa
+
+  password:
+
+# JPA/Hibernate
+
+jpa: 
+
+  database-platform: org.hibernate.dialect.H2Dialect
+
+  hibernate:
+    ddl-auto: create-drop
+
+  show-sql: true
+
+  properties:
+    hibernate:
+      format_sql: true
+
+# Console H2 (desarrollo)
+
+h2:
+  console:
+    enabled: true
+    path: /h2-console
+
+# Configuración de logging
+
+logging:
+  level:
+    root: INFO
+    
+    com.eafit.tutorial: DEBUG
+    
+    org.springframework.web: INFO
+
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# OpenAPI/Swagger
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+
+  swagger-ui:
+    path: /swagger-ui.html
+
+    try-it-out-enabled: true
+
+    operation-sorter: method
+
+    tags-sorter: alpha
